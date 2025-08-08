@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de cadastro</title>
+    <link rel="stylesheet" th:href="@{css/style.css}">
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+    <header id="header" th:replace="~{FragmentNavbar :: navbar}"></header>
+    <main>
+        <h2 class="text-center my-2">Formulário de cadastro</h2>
+        <form class="container-fluid m-auto w-50 my-5" th:action="@{/cadastrar-usuario}" th:object="${usuario}" method="post" id="formCadastro">
+     
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" class="form-control" placeholder="Maria da Silva" id="nome" name="nome" th:field="*{nome}" required>
+            </div>
+            <div class="mb-3">
+                <label for="endereco" class="form-label">Endereco</label>
+                <input type="text" class="form-control" placeholder="Rua Pereira da Silva, 150 - Casa" id="endereco" name="endereco" th:field="*{endereco}" required>
+            </div>
+            <div class="mb-3">
+                <label for="telefone" class="form-label">Telefone</label>
+                <input type="text" class="form-control" placeholder="(21) 99887-2222" id="telefone" name="telefone" th:field="*{telefone}" pattern="\([0-9]{2}\) [0-9]{4,6}-[0-9]{4}$" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" th:field="*{email}" aria-describedby="emailHelp" placeholder="exemplo@email.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="senha" class="form-label">Senha:</label>
+                <input type="password" class="form-control" id="senha" name="senha" th:field="*{senha}" required>
+            </div>
+            <div class="mb-3">
+                <label for="preferencias" class="form-label">Preferencias</label>
+                <input type="text" class="form-control" placeholder="Quarto com varanda" id="preferencias" name="preferencias" th:field="*{preferencias}">
+            </div>
+            <div class="mb-3" th:if="${session.usuarioLogado != null and (session.usuarioLogado.perfil_usuario.name() == 'ADMIN' or session.usuarioLogado.perfil_usuario.name() == 'OPERADOR')}">
+                <label for="perfil_usuario">Perfil Usuário</label>
+                    <select id="perfil_usuario" name="perfil_usuario" class="form-control" th:field="*{perfil_usuario}">
+                        <option value="HOSPEDE" th:selected="${usuario.perfil_usuario == 'HOSPEDE'}">Hóspede</option>
+                        <option value="OPERADOR" th:selected="${usuario.perfil_usuario == 'OPERADOR'}">Operador</option>
+                        <option value="ADMIN" th:selected="${usuario.perfil_usuario == 'ADMIN'}">Administrador</option>
+                    </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+    </main>
+    <footer id="footer" class="fixed-bottom">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">LOGO</a>
+                <div class="collapse navbar-collapse">
+                    <p class="navbar-nav ms-auto">© 2024 Hotel Tal. All rights reserved.</p>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Instagram</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Facebook</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Twitter</a>
+                        </li>
+                </div>
+            </div>
+        </nav>
+        <div th:replace="~{FragmentFoot :: scripts}"></div>
+    </footer>
+    
+</body>
+</html>

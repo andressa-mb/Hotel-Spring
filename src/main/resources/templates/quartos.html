@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+    <header id="header" th:replace="~{FragmentNavbar :: navbar}"></header>
+    <main class="pb-5">
+        <h2 class="text-center my-2">Quartos do Hotel</h2>
+        <div class="alert alert-danger text-center" th:if="${erro}" th:text="${erro}"></div>
+        <div class="alert alert-success text-center" th:if="${sucesso}" th:text="${sucesso}"></div>
+        <!-- QUARTOS DO HOTEL APRESENTAÇÃO NO CARROSSEL-->
+        <section class="bg-dark">
+            <div id="carouselExampleCaptions" class="carousel slide">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img th:src="@{/imagens/quarto.jpg}" class="d-block w-75 m-auto" width="280" height="600" alt="Serviço de quarto">
+                        <div class="carousel-caption d-none d-md-block badge text-bg-secondary rounded-pill text-wrap">
+                            <h5>Serviço de quarto</h5>
+                            <p class="fs-6">Serviço de quarto para você e sua família terem a melhor estadia.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img th:src="@{/imagens/recepcao.jpg}" class="d-block w-75 m-auto" width="280" height="600" alt="Recepção">
+                        <div class="carousel-caption d-none d-md-block badge text-bg-secondary rounded-pill text-wrap">
+                            <h5>Recepção</h5>
+                            <p class="fs-6">Estaremos disponibilizados 24h para qualquer dúvida e informação para seu melhor conforto.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img th:src="@{/imagens/servico_domestico.jpg}" class="d-block w-75 m-auto" width="280" height="600" alt="Serviço doméstico">
+                        <div class="carousel-caption d-none d-md-block badge text-bg-secondary rounded-pill text-wrap">
+                            <h5>Serviço doméstico</h5>
+                            <p class="fs-6">Seu quarto sempre impecável.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUARTOS DO HOTEL COM VALORES -->
+        <section>
+            <div th:if="${session.usuarioLogado != null and (session.usuarioLogado.perfil_usuario.name() == 'ADMIN' or session.usuarioLogado.perfil_usuario.name() == 'OPERADOR')}" class="my-2">
+                <a th:href="@{/cadastrar-quarto}" class="btn btn-primary">Cadastrar quarto</a>
+            </div>
+            <div id="quartosContainer" class="my-5 d-flex justify-content-around flex-wrap">
+                <div th:each="quarto : ${quartos}" class="col-md-4 mb-3">
+                    <div class="card h-100 mx-2">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${quarto.tipo}">Tipo do Quarto</h5>
+                            <p class="card-text" th:text="${quarto.comodidades}">Descrição</p>
+                            <p class="card-text">Diária: R$ <span th:text="${quarto.valor_diaria}"></span></p>
+                            <p class="card-text">Adultos: <span th:text="${quarto.capacidade_adultos}"></span></p>
+                            <p class="card-text">Crianças: <span th:text="${quarto.capacidade_criancas}"></span></p>
+                            <a th:href="@{ver-quarto/{id}(id = ${quarto.id})}" class="btn btn-success">Reservar</a>
+                            
+                            <div class="mt-2" th:if="${session.usuarioLogado != null and (session.usuarioLogado.perfil_usuario.name() == 'ADMIN' or session.usuarioLogado.perfil_usuario.name() == 'OPERADOR')}">
+                                <a th:href="@{/editar-quarto/{id}(id=${quarto.id})}" class="btn btn-success">Editar Quarto</a>
+                                <a th:href="@{/excluir-quarto/{id}(id=${quarto.id})}" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este quarto?')">Excluir</a>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+    </main>
+
+    <footer id="footer" class="fixed-bottom">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">LOGO</a>
+                <div class="collapse navbar-collapse">
+                    <p class="navbar-nav ms-auto">© 2024 Hotel Tal. All rights reserved.</p>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Instagram</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Facebook</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Twitter</a>
+                        </li>
+                </div>
+            </div>
+        </nav>
+        <div th:replace="~{FragmentFoot :: scripts}"></div>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">LOGO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/}">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"  th:href="@{/quartos}">Quartos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"  th:href="@{/sobre-nos}">Sobre nós</a>
+                </li>
+                
+                <li class="nav-item" th:if="${session.usuarioLogado != null and session.usuarioLogado.perfil_usuario.name() == 'HOSPEDE'}">
+                    <p class="mt-2">Minha Conta</p>
+                    <ul class="list-group">
+                        <li><a class="list-group-item" th:href="@{/editar-usuario/{id}(id=${session.usuarioLogado.id})}">Editar Cadastro</a></li>
+                        <li><a class="list-group-item" th:href="@{/minhas-reservas}">Minhas Reservas</a></li>
+                    </ul>
+                </li>
+                
+               <li class="nav-item" th:if="${session.usuarioLogado != null and (session.usuarioLogado.perfil_usuario.name() == 'ADMIN' or session.usuarioLogado.perfil_usuario.name() == 'OPERADOR')}">
+                    <p class="mt-2">Administração</p>
+                    <ul class="list-group">
+                        <li><a class="list-group-item" th:href="@{/minhas-reservas}">Reservas do Sistema</a></li>
+                        <li><a class="list-group-item" th:href="@{/quartos}">Quartos do Sistema</a></li>
+                        <li><a class="list-group-item" th:href="@{/listarUsuarios}">Usuários do Sistema</a></li>
+                    </ul>
+                </li>
+                
+            </ul>
+            
+            
+            
+            <div class="d-flex flex-column text-center mx-3">
+                <p id="nomeUsuario" class="mt-2" th:if="${session.usuarioLogado != null}" th:text="'Bem-vindo, ' + ${session.usuarioLogado.nome}"></p>
+                <span th:if="${session.usuarioLogado != null}" th:text="'Perfil atual: ' + ${session.usuarioLogado.perfil_usuario}"></span>
+                <a class="nav-link" th:if="${session.usuarioLogado != null}" th:href="@{/logout}">Logout</a>
+                
+                <a th:href="@{/cadastrar-usuario}" id="btnCadastro" class="btn btn-primary" th:if="${session.usuarioLogado == null}">Cadastre-se</a>
+                <a th:href="@{/login}" id="btnLogin" th:if="${session.usuarioLogado == null}">Ou faça login</a>
+            </div>
+        </div>
+    </div>
+</nav>
